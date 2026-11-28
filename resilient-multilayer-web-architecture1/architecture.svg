@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A8794"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="700" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="480" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#232F3E">The Resilient Multi-Layer Web Architecture</text>
+
+  <!-- Users -->
+  <rect x="410" y="42" width="140" height="40" rx="8" fill="#232F3E"/>
+  <text x="480" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Users (Internet)</text>
+
+  <!-- Internet Gateway -->
+  <rect x="395" y="108" width="170" height="40" rx="8" fill="#8C4FFF"/>
+  <text x="480" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Internet Gateway</text>
+
+  <line x1="480" y1="82" x2="480" y2="106" stroke="#232F3E" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- VPC -->
+  <rect x="30" y="165" width="900" height="500" rx="10" fill="#ffffff" stroke="#248814" stroke-width="2.5"/>
+  <text x="46" y="188" font-size="14" font-weight="700" fill="#248814">VPC  192.168.0.0/24</text>
+
+  <!-- AZ A -->
+  <rect x="50" y="200" width="420" height="440" rx="8" fill="none" stroke="#147EBA" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="66" y="220" font-size="13" font-weight="700" fill="#147EBA">Availability Zone A</text>
+  <!-- AZ B -->
+  <rect x="490" y="200" width="420" height="440" rx="8" fill="none" stroke="#147EBA" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="506" y="220" font-size="13" font-weight="700" fill="#147EBA">Availability Zone B</text>
+
+  <!-- Public subnets -->
+  <rect x="66" y="232" width="388" height="130" rx="6" fill="#EAF4E6" stroke="#7AA116" stroke-width="1.8"/>
+  <text x="80" y="252" font-size="12" font-weight="700" fill="#4F6B0C">Public subnet 1A · 192.168.0.0/26</text>
+  <rect x="506" y="232" width="388" height="130" rx="6" fill="#EAF4E6" stroke="#7AA116" stroke-width="1.8"/>
+  <text x="520" y="252" font-size="12" font-weight="700" fill="#4F6B0C">Public subnet 2B · 192.168.0.64/26</text>
+
+  <!-- ALB (spans both public subnets) -->
+  <rect x="150" y="266" width="660" height="42" rx="8" fill="#8C4FFF"/>
+  <text x="480" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Application Load Balancer</text>
+  <text x="480" y="300" text-anchor="middle" font-size="11" fill="#ffffff">Listener :80 → Main app   ·   Listener :8080 → Test app</text>
+
+  <!-- NAT Gateway -->
+  <rect x="86" y="318" width="140" height="34" rx="8" fill="#8C4FFF"/>
+  <text x="156" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">NAT Gateway</text>
+
+  <!-- Private subnets -->
+  <rect x="66" y="390" width="388" height="236" rx="6" fill="#E6F2F8" stroke="#147EBA" stroke-width="1.8"/>
+  <text x="80" y="615" font-size="12" font-weight="700" fill="#0B5A82">Private subnet 1A · 192.168.0.128/26</text>
+  <rect x="506" y="390" width="388" height="236" rx="6" fill="#E6F2F8" stroke="#147EBA" stroke-width="1.8"/>
+  <text x="520" y="615" font-size="12" font-weight="700" fill="#0B5A82">Private subnet 2B · 192.168.0.192/26</text>
+
+  <!-- Auto Scaling Group -->
+  <rect x="140" y="420" width="680" height="96" rx="8" fill="none" stroke="#ED7100" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="480" y="466" text-anchor="middle" font-size="12" font-weight="700" fill="#B35200">Auto Scaling Group</text>
+  <text x="480" y="482" text-anchor="middle" font-size="11" fill="#B35200">(Launch Template + user data)</text>
+
+  <!-- EC2 instances -->
+  <rect x="160" y="432" width="190" height="76" rx="8" fill="#ED7100"/>
+  <text x="255" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">EC2 instance</text>
+  <text x="255" y="472" text-anchor="middle" font-size="12" fill="#ffffff">Main app :80</text>
+  <text x="255" y="490" text-anchor="middle" font-size="12" fill="#ffffff">Test app :8080</text>
+  <rect x="610" y="432" width="190" height="76" rx="8" fill="#ED7100"/>
+  <text x="705" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">EC2 instance</text>
+  <text x="705" y="472" text-anchor="middle" font-size="12" fill="#ffffff">Main app :80</text>
+  <text x="705" y="490" text-anchor="middle" font-size="12" fill="#ffffff">Test app :8080</text>
+
+  <!-- EFS -->
+  <rect x="150" y="552" width="660" height="40" rx="8" fill="#7AA116"/>
+  <text x="480" y="577" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Amazon EFS (shared storage)</text>
+
+  <!-- Traffic arrows -->
+  <line x1="480" y1="148" x2="480" y2="264" stroke="#232F3E" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="255" y1="308" x2="255" y2="430" stroke="#232F3E" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="705" y1="308" x2="705" y2="430" stroke="#232F3E" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- EC2 to EFS -->
+  <line x1="255" y1="508" x2="255" y2="550" stroke="#7A8794" stroke-width="2" marker-end="url(#arrg)"/>
+  <line x1="705" y1="508" x2="705" y2="550" stroke="#7A8794" stroke-width="2" marker-end="url(#arrg)"/>
+
+  <!-- Outbound via NAT -->
+  <path d="M200,430 L200,354" stroke="#7A8794" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrg)"/>
+  <text x="192" y="382" text-anchor="end" font-size="11" fill="#556270">outbound</text>
+
+  <!-- Legend -->
+  <line x1="60" y1="680" x2="100" y2="680" stroke="#232F3E" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="108" y="684" font-size="12" fill="#232F3E">User traffic</text>
+  <line x1="220" y1="680" x2="260" y2="680" stroke="#7A8794" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrg)"/>
+  <text x="268" y="684" font-size="12" fill="#232F3E">Outbound-only internet via NAT Gateway (updates, packages)</text>
+  <line x1="620" y1="680" x2="660" y2="680" stroke="#7A8794" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="668" y="684" font-size="12" fill="#232F3E">Storage access</text>
+</svg>
