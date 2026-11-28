@@ -4,7 +4,7 @@ A highly available, auto-scaling, multi-tier web application on AWS. Traffic ent
 
 ## Architecture
 
-![AWS architecture diagram](architecture.png)
+![AWS architecture diagram](images/architecture.png)
 
 - **VPC** with two Availability Zones, each with a public and a private subnet
 - **Internet Gateway** and **Application Load Balancer** in the public subnets
@@ -12,7 +12,7 @@ A highly available, auto-scaling, multi-tier web application on AWS. Traffic ent
 - **NAT Gateway** for outbound-only internet access from the private subnets
 - **Amazon EFS** for shared storage
 
-![VPC layout](vpc-diagram.png)
+![VPC layout](images/vpc-diagram.png)
 
 ## Application
 
@@ -25,14 +25,14 @@ The project runs two applications behind the load balancer.
 
 **Main application**
 
-![Main application](main-app-landing.png)
+![Main application](images/main-app-landing.png)
 
 **Test application**
 
 The test application lets you increase CPU load on an instance with one click, so you can watch the Auto Scaling Group add instances, and cancel it to scale back in.
 
-![Test application](test-app-header.png)
-![Test application](test-app-footer.png)
+![Test application header](images/test-dash-app-dash-header.png)
+![Test application footer](images/test-app-footer.png)
 
 ## Deploy
 
@@ -52,9 +52,9 @@ No keys, passwords or credentials are stored in this repository. The test applic
 |---|---|
 | `index.html` | Main application page |
 | `user-data.sh` | EC2 Launch Template user data for the test application |
-| `architecture.png`, `architecture.svg` | Architecture diagram |
-| `vpc-diagram.png` | VPC and subnet layout |
-| `main-app-landing.png`, `test-app-footer.png` | Application screenshots |
+| `images/architecture.png` | Architecture diagram |
+| `images/vpc-diagram.png` | VPC and subnet layout |
+| `images/main-app-landing.png`, `images/test-app-footer.png` | Application screenshots |
 | `SECURITY_AUDIT.md` | Security review |
 
 ---
