@@ -31,6 +31,7 @@ The project runs two applications behind the load balancer.
 
 The test application lets you increase CPU load on an instance with one click, so you can watch the Auto Scaling Group add instances, and cancel it to scale back in.
 
+![Resilient Multitier Web Architecture](images/architecture.svg)
 ![Test application](test-app-footer.png)
 
 ## Deploy
