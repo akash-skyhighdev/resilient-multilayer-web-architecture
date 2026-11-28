@@ -4,7 +4,7 @@ A highly available, auto-scaling, multi-tier web application on AWS. Traffic ent
 
 ## Architecture
 
-![AWS architecture diagram](images/architecture.png)
+![AWS architecture diagram](resilient-multilayer-web-architecture1/architecture.png)
 
 - **VPC** with two Availability Zones, each with a public and a private subnet
 - **Internet Gateway** and **Application Load Balancer** in the public subnets
@@ -12,7 +12,7 @@ A highly available, auto-scaling, multi-tier web application on AWS. Traffic ent
 - **NAT Gateway** for outbound-only internet access from the private subnets
 - **Amazon EFS** for shared storage
 
-![VPC layout](images/vpc-diagram.png)
+![VPC layout](resilient-multilayer-web-architecture1/vpc-diagram.png)
 
 ## Application
 
@@ -24,15 +24,13 @@ The project runs two applications behind the load balancer.
 | Test application (CPU load demo) | 8080 | [`user-data.sh`](user-data.sh) |
 
 **Main application**
-
-![Main application](images/main-app-landing.png)
+![Main application](resilient-multilayer-web-architecture1/main-app-landing.png)
 
 **Test application**
-
 The test application lets you increase CPU load on an instance with one click, so you can watch the Auto Scaling Group add instances, and cancel it to scale back in.
 
-![Test application header](images/test-dash-app-dash-header.png)
-![Test application footer](images/test-app-footer.png)
+![Test application header](resilient-multilayer-web-architecture1/test-app-header.png)
+![Test application footer](resilient-multilayer-web-architecture1/test-app-footer.png)
 
 ## Deploy
 
@@ -52,11 +50,10 @@ No keys, passwords or credentials are stored in this repository. The test applic
 |---|---|
 | `index.html` | Main application page |
 | `user-data.sh` | EC2 Launch Template user data for the test application |
-| `images/architecture.png` | Architecture diagram |
-| `images/vpc-diagram.png` | VPC and subnet layout |
-| `images/main-app-landing.png`, `images/test-app-footer.png` | Application screenshots |
+| `architecture.png`, `architecture.svg` | Architecture diagram |
+| `vpc-diagram.png` | VPC and subnet layout |
+| `main-app-landing.png`, `test-app-footer.png` | Application screenshots |
 | `SECURITY_AUDIT.md` | Security review |
 
 ---
-
-Powered by **SkyHigh Dev**
+Powered by **SkyHigh Dev
